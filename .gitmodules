@@ -1,18 +1,20 @@
 [submodule "lib/MIPP"]
 	path = lib/MIPP
-	url = ../MIPP
+	url = https://github.com/aff3ct/MIPP.git
 [submodule "conf"]
 	path = conf
-	url = ../configuration_files
+	url = https://github.com/YacineIdouar/configuration_files.git
+	branch = 5g
 [submodule "refs"]
 	path = refs
-	url = ../error_rate_references
+	url = https://github.com/aff3ct/error_rate_references.git
 [submodule "lib/date"]
 	path = lib/date
 	url = https://github.com/HowardHinnant/date.git
 [submodule "lib/cli"]
 	path = lib/cli
-	url = ../cli
+	url = https://github.com/aff3ct/cli.git
 [submodule "lib/streampu"]
 	path = lib/streampu
-	url = ../streampu
+	url = https://github.com/YacineIdouar/tidepu.git
+	branch = main

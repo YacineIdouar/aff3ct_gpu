@@ -18,7 +18,7 @@ Visual Studio, Eclipse, CLion, XCode, etc.).
 it works on traditional x86 architectures like Intel and AMD CPUs but it also
 works on embedded architectures like ARM CPUs.
 
-|AFF3CT| supports many C++11 compliant compilers, until now the following
+|AFF3CT| supports many C++17 compliant compilers, until now the following
 compilers have been tested: GNU (``g++``), Clang (``clang++``), Intel (``icpc``)
 and Microsoft (``MSVC``). In this section, a focus is given to compile |AFF3CT|
 with:

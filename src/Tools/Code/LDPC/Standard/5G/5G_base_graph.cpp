@@ -24,6 +24,7 @@ aff3ct::tools::build_5G_base_graph(const int K, const int N)
     }
 
     Std_5G_base_graph base_graph;
+    uint32_t num_nnz;
 
     // Choosing the base graph according to K and R
     auto R = static_cast<float>(K) / static_cast<float>(N);
@@ -32,12 +33,20 @@ aff3ct::tools::build_5G_base_graph(const int K, const int N)
         base_graph.Bg = 2;
         base_graph.K_LDPC = 10;
         base_graph.N_LDPC = 52;
+        // Decoder informations
+        base_graph.num_rows = 42;
+        base_graph.num_cols = 52;
+        num_nnz = 197; // num non-zero elements in BG
     }
     else
     {
         base_graph.Bg = 1;
         base_graph.K_LDPC = 22;
         base_graph.N_LDPC = 68;
+        // Decoder informations
+        base_graph.num_rows = 46;
+        base_graph.num_cols = 68;
+        num_nnz = 316; // num non-zero elements in BG
     }
 
     // Dealing with edge cases
@@ -114,6 +123,9 @@ aff3ct::tools::build_5G_base_graph(const int K, const int N)
     // Updating N_LDPC et K_LDPC with the choosen Zc
     base_graph.K_LDPC = base_graph.K_LDPC * base_graph.Zc;
     base_graph.N_LDPC = base_graph.N_LDPC * base_graph.Zc;
+
+    // Updating the values after lifting factor choice => Nedded for the gpu decoder
+    base_graph.num_edges = num_nnz * base_graph.Zc;
 
     return base_graph;
 }

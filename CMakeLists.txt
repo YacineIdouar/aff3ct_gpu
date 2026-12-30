@@ -65,8 +65,8 @@ include(GNUInstallDirs)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules/")
 set(CMAKE_MACOSX_RPATH 1)
 
-# Enable C++11
-set(CMAKE_CXX_STANDARD 11)
+# Enable C++17 (needed by the headers of StreamPU)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 # Specify bin and lib paths
@@ -491,6 +491,9 @@ if (NOT AFF3CT_INCLUDE_SPU_LIB)
         target_link_libraries(aff3ct-obj PUBLIC spu-static-lib)
         aff3ct_target_link_libraries(PUBLIC spu-static-lib)
     else()
+        # StreamPU's exported config links against Vulkan::Vulkan without calling
+        # find_dependency(Vulkan) itself, so it must be found beforehand here.
+        find_package(Vulkan)
         find_package(StreamPU CONFIG 1.0.2 REQUIRED)
         message(STATUS "AFF3CT - Library found: StreamPU")
         if (AFF3CT_COMPILE_SHARED_LIB)

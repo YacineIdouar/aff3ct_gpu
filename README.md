@@ -77,7 +77,7 @@ If you seek for using **AFF3CT** as a library, please refer to the
 
 ## Installation
 
-First make sure to have installed a `C++11 compiler`, `CMake` and `Git`. Then
+First make sure to have installed a `C++17 compiler`, `CMake` and `Git`. Then
 install **AFF3CT** by running:
 
 ```bash

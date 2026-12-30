@@ -50,6 +50,9 @@ template<typename B, typename Q>
 void
 Puncturer_5G<B, Q>::_depuncture(const Q* Y_N1, Q* Y_N2, const size_t /*frame_id*/) const
 {
+    // the first 2 * Zc bits and those beyond the rate matching are not transmitted: nothing is known about them
+    std::fill(Y_N2, Y_N2 + this->N_cw, (Q)0);
+
     int k = 0;
     int j = 0;
     while (k < this->N)
@@ -62,7 +65,6 @@ Puncturer_5G<B, Q>::_depuncture(const Q* Y_N1, Q* Y_N2, const size_t /*frame_id*
         }
         j++;
     }
-    std::fill(Y_N2, Y_N2 + 2 * this->base_graph.Zc, (Q)0);
     if (std::is_integral<Q>::value)
         std::fill(Y_N2 + this->K, Y_N2 + this->K + this->base_graph.K_LDPC - this->K, std::numeric_limits<Q>::max());
     else
